@@ -1,0 +1,39 @@
+{
+  "passed": true,
+  "split_seed": 20261022,
+  "source_unit": "source_image (original annotated image)",
+  "counts": {
+    "train": {
+      "pairs": 19768,
+      "target_instances": 2471,
+      "labels": 1470,
+      "source_images": 1399
+    },
+    "val": {
+      "pairs": 2464,
+      "target_instances": 308,
+      "labels": 289,
+      "source_images": 177
+    },
+    "test": {
+      "pairs": 2296,
+      "target_instances": 287,
+      "labels": 270,
+      "source_images": 164
+    }
+  },
+  "pairwise_source_disjoint": {
+    "train_val": true,
+    "train_test": true,
+    "val_test": true
+  },
+  "test_manifest_sha256": "3880d0dfa4f6929826db1befc92a11c3b6cbb6a68759e7777fd197d4306f3109",
+  "test_input_sha256": "23b867dbbb58f3f61f2161ca42228ac255b334e329e2756440311bda6e968c02",
+  "test_target_sha256": "f84062bd47074f1d742c2ce068fb1bffb17357a12e5767761614123f4f8f5b13",
+  "server_array_hashes_match": true,
+  "manifest_order_sorted_and_unique": true,
+  "pixel_verified_pairs": 2296,
+  "pixel_verified_images": 4592,
+  "all_input_and_target_pixels_match_manifest_order": true,
+  "note": "input_path/target_path中的trainA/trainB为原始DeepJiandu目录名；revision3的split与protocol按source_image重新划分。"
+}

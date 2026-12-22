@@ -1,0 +1,56 @@
+"""Run frozen models on 514 real retrieval queries; no unaligned-reference PSNR."""
+import argparse
+import json
+from pathlib import Path
+
+import numpy as np
+import torch
+
+from factory import load_protocol, make_model, read_images, sha256
+from train import atomic_npz, predict_uint8
+
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--model", choices=("restormer", "k3"), required=True)
+    parser.add_argument("--seed", type=int, default=20261022)
+    parser.add_argument("--data-dir", type=Path, required=True)
+    parser.add_argument("--batch-dir", type=Path, required=True)
+    parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument("--batch", type=int, default=8)
+    args = parser.parse_args()
+    test_summary = json.loads((args.batch_dir / "test_frozen" / f"{args.model}_s{args.seed}" / "summary.json").read_text())
+    checkpoint = Path(test_summary["checkpoint"])
+    if sha256(checkpoint) != test_summary["checkpoint_sha256"]:
+        raise ValueError("Frozen checkpoint hash mismatch")
+    model = make_model(test_summary["arch"], args.seed, load_protocol()).cuda().eval()
+    model.load_state_dict(torch.load(checkpoint, map_location="cpu", weights_only=True), strict=True)
+    inputs = read_images(args.data_dir, "real_input", 514)
+    predictions, seconds = predict_uint8(model, inputs, args.batch)
+    if predictions.shape != (514, 128, 128) or predictions.dtype != np.uint8:
+        raise ValueError("Unexpected real prediction array")
+    args.output.mkdir(parents=True, exist_ok=True)
+    prediction_path = args.output / "real_predictions.npz"
+    atomic_npz(prediction_path, predictions)
+    metadata = {
+        "split": "real_retrieval_queries",
+        "images": 514,
+        "arch": test_summary["arch"],
+        "seed": args.seed,
+        "checkpoint": str(checkpoint),
+        "checkpoint_sha256": test_summary["checkpoint_sha256"],
+        "prediction_sha256": sha256(prediction_path),
+        "real_input_sha256": sha256(args.data_dir / "real_input.npz"),
+        "real_reference_sha256": sha256(args.data_dir / "real_ref.npz"),
+        "real_manifest_sha256": sha256(args.data_dir / "real_manifest.json"),
+        "inference_seconds": seconds,
+        "pixel_aligned_ground_truth": False,
+        "psnr_ssim_computed": False,
+        "reason_no_psnr_ssim": "real_ref contains non-pixel-aligned same-character references, not pixel-aligned ground truth",
+    }
+    (args.output / "summary.json").write_text(json.dumps(metadata, indent=2), encoding="utf-8")
+    print(json.dumps(metadata), flush=True)
+
+
+if __name__ == "__main__":
+    main()

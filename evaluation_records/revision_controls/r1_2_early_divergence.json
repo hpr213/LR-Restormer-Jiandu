@@ -1,0 +1,593 @@
+{
+  "seed": 20261022,
+  "steps": [
+    0,
+    25,
+    50,
+    100,
+    200,
+    300,
+    500,
+    750,
+    1000
+  ],
+  "elapsed_seconds": 1085.6338976025581,
+  "records": [
+    {
+      "step": 0,
+      "restormer_val_psnr": 15.953580962142054,
+      "lr_identity_init": {
+        "vs_restormer_same_step": {
+          "encoder_level2": {
+            "cos_sim": 0.9999783635139465,
+            "rel_l2_diff": 0.0,
+            "max_abs_diff": 0.0
+          },
+          "encoder_level3": {
+            "cos_sim": 0.9999966025352478,
+            "rel_l2_diff": 0.0,
+            "max_abs_diff": 0.0
+          },
+          "latent": {
+            "cos_sim": 1.000000238418579,
+            "rel_l2_diff": 0.0,
+            "max_abs_diff": 0.0
+          },
+          "output": {
+            "cos_sim": 1.0,
+            "rel_l2_diff": 0.0,
+            "max_abs_diff": 0.0
+          }
+        },
+        "branch": {
+          "mean_delta_weight_fro": 0.0,
+          "mean_local_weight_fro": 19.911119318008424,
+          "mean_branch_l2_ratio": 0.0
+        },
+        "val_psnr": 15.953580962142054
+      },
+      "lr_default_init": {
+        "vs_restormer_same_step": {
+          "encoder_level2": {
+            "cos_sim": 0.8500471711158752,
+            "rel_l2_diff": 0.5738246440887451,
+            "max_abs_diff": 0.763671875
+          },
+          "encoder_level3": {
+            "cos_sim": 0.6455296277999878,
+            "rel_l2_diff": 0.9325540065765381,
+            "max_abs_diff": 0.908203125
+          },
+          "latent": {
+            "cos_sim": 0.3495960533618927,
+            "rel_l2_diff": 1.3125464916229248,
+            "max_abs_diff": 1.119140625
+          },
+          "output": {
+            "cos_sim": 0.9986727833747864,
+            "rel_l2_diff": 0.050041984766721725,
+            "max_abs_diff": 0.3128216862678528
+          }
+        },
+        "branch": {
+          "mean_delta_weight_fro": 19.87859697341919,
+          "mean_local_weight_fro": 19.911119318008424,
+          "mean_branch_l2_ratio": 0.6698070429265499
+        },
+        "val_psnr": 15.971478999239155
+      }
+    },
+    {
+      "step": 25,
+      "restormer_val_psnr": null,
+      "lr_identity_init": {
+        "vs_restormer_same_step": {
+          "encoder_level2": {
+            "cos_sim": 0.466355562210083,
+            "rel_l2_diff": 0.9539076685905457,
+            "max_abs_diff": 0.8828125
+          },
+          "encoder_level3": {
+            "cos_sim": -0.12508705258369446,
+            "rel_l2_diff": 1.5083634853363037,
+            "max_abs_diff": 1.41796875
+          },
+          "latent": {
+            "cos_sim": -0.007910639978945255,
+            "rel_l2_diff": 1.7101678848266602,
+            "max_abs_diff": 1.76953125
+          },
+          "output": {
+            "cos_sim": 0.9986357092857361,
+            "rel_l2_diff": 0.051584016531705856,
+            "max_abs_diff": 0.24433976411819458
+          }
+        },
+        "branch": {
+          "mean_delta_weight_fro": 1.8649384558200837,
+          "mean_local_weight_fro": 19.89941301345825,
+          "mean_branch_l2_ratio": 0.5252035368233919
+        },
+        "val_psnr": null
+      },
+      "lr_default_init": {
+        "vs_restormer_same_step": {
+          "encoder_level2": {
+            "cos_sim": 0.2592485547065735,
+            "rel_l2_diff": 1.3363821506500244,
+            "max_abs_diff": 1.30078125
+          },
+          "encoder_level3": {
+            "cos_sim": 0.037146348506212234,
+            "rel_l2_diff": 1.7009873390197754,
+            "max_abs_diff": 1.39453125
+          },
+          "latent": {
+            "cos_sim": -0.11205970495939255,
+            "rel_l2_diff": 2.046870470046997,
+            "max_abs_diff": 2.22265625
+          },
+          "output": {
+            "cos_sim": 0.9988938570022583,
+            "rel_l2_diff": 0.05147376284003258,
+            "max_abs_diff": 0.26904296875
+          }
+        },
+        "branch": {
+          "mean_delta_weight_fro": 19.963797187805177,
+          "mean_local_weight_fro": 19.903630638122557,
+          "mean_branch_l2_ratio": 0.8997334763407707
+        },
+        "val_psnr": null
+      }
+    },
+    {
+      "step": 50,
+      "restormer_val_psnr": null,
+      "lr_identity_init": {
+        "vs_restormer_same_step": {
+          "encoder_level2": {
+            "cos_sim": 0.41791385412216187,
+            "rel_l2_diff": 1.0863851308822632,
+            "max_abs_diff": 1.10546875
+          },
+          "encoder_level3": {
+            "cos_sim": 0.038012534379959106,
+            "rel_l2_diff": 1.6773096323013306,
+            "max_abs_diff": 1.7578125
+          },
+          "latent": {
+            "cos_sim": -0.019411500543355942,
+            "rel_l2_diff": 1.6967968940734863,
+            "max_abs_diff": 1.953125
+          },
+          "output": {
+            "cos_sim": 0.9993089437484741,
+            "rel_l2_diff": 0.04918961226940155,
+            "max_abs_diff": 0.189453125
+          }
+        },
+        "branch": {
+          "mean_delta_weight_fro": 2.1746011823415756,
+          "mean_local_weight_fro": 19.886479711532594,
+          "mean_branch_l2_ratio": 0.599636472016573
+        },
+        "val_psnr": null
+      },
+      "lr_default_init": {
+        "vs_restormer_same_step": {
+          "encoder_level2": {
+            "cos_sim": 0.06431377679109573,
+            "rel_l2_diff": 1.5000722408294678,
+            "max_abs_diff": 1.515625
+          },
+          "encoder_level3": {
+            "cos_sim": 0.20407497882843018,
+            "rel_l2_diff": 1.4948461055755615,
+            "max_abs_diff": 1.654296875
+          },
+          "latent": {
+            "cos_sim": 0.168958380818367,
+            "rel_l2_diff": 1.9396120309829712,
+            "max_abs_diff": 2.02734375
+          },
+          "output": {
+            "cos_sim": 0.9992890357971191,
+            "rel_l2_diff": 0.037432435899972916,
+            "max_abs_diff": 0.1727294921875
+          }
+        },
+        "branch": {
+          "mean_delta_weight_fro": 20.001308012008668,
+          "mean_local_weight_fro": 19.89920220375061,
+          "mean_branch_l2_ratio": 0.9440346293151378
+        },
+        "val_psnr": null
+      }
+    },
+    {
+      "step": 100,
+      "restormer_val_psnr": null,
+      "lr_identity_init": {
+        "vs_restormer_same_step": {
+          "encoder_level2": {
+            "cos_sim": 0.6123837232589722,
+            "rel_l2_diff": 0.9039246439933777,
+            "max_abs_diff": 0.869140625
+          },
+          "encoder_level3": {
+            "cos_sim": 0.13378983736038208,
+            "rel_l2_diff": 1.5043352842330933,
+            "max_abs_diff": 1.5625
+          },
+          "latent": {
+            "cos_sim": 0.06194532662630081,
+            "rel_l2_diff": 1.5198454856872559,
+            "max_abs_diff": 1.7734375
+          },
+          "output": {
+            "cos_sim": 0.9993708729743958,
+            "rel_l2_diff": 0.03724979981780052,
+            "max_abs_diff": 0.18115234375
+          }
+        },
+        "branch": {
+          "mean_delta_weight_fro": 2.315734016895294,
+          "mean_local_weight_fro": 19.872093391418456,
+          "mean_branch_l2_ratio": 0.5508665408939123
+        },
+        "val_psnr": null
+      },
+      "lr_default_init": {
+        "vs_restormer_same_step": {
+          "encoder_level2": {
+            "cos_sim": 0.24499881267547607,
+            "rel_l2_diff": 1.2774932384490967,
+            "max_abs_diff": 1.3203125
+          },
+          "encoder_level3": {
+            "cos_sim": -0.08314307034015656,
+            "rel_l2_diff": 1.797134518623352,
+            "max_abs_diff": 1.78125
+          },
+          "latent": {
+            "cos_sim": -0.043785084038972855,
+            "rel_l2_diff": 1.668600082397461,
+            "max_abs_diff": 2.046875
+          },
+          "output": {
+            "cos_sim": 0.9990869164466858,
+            "rel_l2_diff": 0.04252862185239792,
+            "max_abs_diff": 0.1953125
+          }
+        },
+        "branch": {
+          "mean_delta_weight_fro": 20.02132668495178,
+          "mean_local_weight_fro": 19.89216294288635,
+          "mean_branch_l2_ratio": 0.9561127193272114
+        },
+        "val_psnr": null
+      }
+    },
+    {
+      "step": 200,
+      "restormer_val_psnr": 21.58419704290977,
+      "lr_identity_init": {
+        "vs_restormer_same_step": {
+          "encoder_level2": {
+            "cos_sim": 0.49307411909103394,
+            "rel_l2_diff": 0.9657238125801086,
+            "max_abs_diff": 1.1474609375
+          },
+          "encoder_level3": {
+            "cos_sim": 0.06377188861370087,
+            "rel_l2_diff": 1.399461030960083,
+            "max_abs_diff": 1.3828125
+          },
+          "latent": {
+            "cos_sim": -0.01445329375565052,
+            "rel_l2_diff": 1.42841637134552,
+            "max_abs_diff": 1.7109375
+          },
+          "output": {
+            "cos_sim": 0.9994860291481018,
+            "rel_l2_diff": 0.03575466573238373,
+            "max_abs_diff": 0.1923828125
+          }
+        },
+        "branch": {
+          "mean_delta_weight_fro": 2.614025801420212,
+          "mean_local_weight_fro": 19.84987473487854,
+          "mean_branch_l2_ratio": 0.5472041971981525
+        },
+        "val_psnr": 21.585168633743415
+      },
+      "lr_default_init": {
+        "vs_restormer_same_step": {
+          "encoder_level2": {
+            "cos_sim": 0.21799734234809875,
+            "rel_l2_diff": 1.232414722442627,
+            "max_abs_diff": 1.31884765625
+          },
+          "encoder_level3": {
+            "cos_sim": 0.06100047379732132,
+            "rel_l2_diff": 1.371492624282837,
+            "max_abs_diff": 1.650390625
+          },
+          "latent": {
+            "cos_sim": -0.03672792762517929,
+            "rel_l2_diff": 1.5659536123275757,
+            "max_abs_diff": 1.9296875
+          },
+          "output": {
+            "cos_sim": 0.9991328120231628,
+            "rel_l2_diff": 0.043932974338531494,
+            "max_abs_diff": 0.1923828125
+          }
+        },
+        "branch": {
+          "mean_delta_weight_fro": 20.091958379745485,
+          "mean_local_weight_fro": 19.88136234283447,
+          "mean_branch_l2_ratio": 1.0135453768074512
+        },
+        "val_psnr": 21.575674972248848
+      }
+    },
+    {
+      "step": 300,
+      "restormer_val_psnr": null,
+      "lr_identity_init": {
+        "vs_restormer_same_step": {
+          "encoder_level2": {
+            "cos_sim": 0.5723422765731812,
+            "rel_l2_diff": 0.9739835858345032,
+            "max_abs_diff": 1.099609375
+          },
+          "encoder_level3": {
+            "cos_sim": 0.11336264759302139,
+            "rel_l2_diff": 1.4104564189910889,
+            "max_abs_diff": 1.390625
+          },
+          "latent": {
+            "cos_sim": -0.03916073963046074,
+            "rel_l2_diff": 1.5322742462158203,
+            "max_abs_diff": 1.8125
+          },
+          "output": {
+            "cos_sim": 0.9994362592697144,
+            "rel_l2_diff": 0.030148331075906754,
+            "max_abs_diff": 0.220703125
+          }
+        },
+        "branch": {
+          "mean_delta_weight_fro": 3.0408309042453765,
+          "mean_local_weight_fro": 19.826198768615722,
+          "mean_branch_l2_ratio": 0.5882543344050646
+        },
+        "val_psnr": null
+      },
+      "lr_default_init": {
+        "vs_restormer_same_step": {
+          "encoder_level2": {
+            "cos_sim": 0.3407275676727295,
+            "rel_l2_diff": 1.2365058660507202,
+            "max_abs_diff": 1.20556640625
+          },
+          "encoder_level3": {
+            "cos_sim": 0.06693166494369507,
+            "rel_l2_diff": 1.6039930582046509,
+            "max_abs_diff": 1.7265625
+          },
+          "latent": {
+            "cos_sim": 0.015859486535191536,
+            "rel_l2_diff": 1.6927672624588013,
+            "max_abs_diff": 2.15625
+          },
+          "output": {
+            "cos_sim": 0.9995068907737732,
+            "rel_l2_diff": 0.03333991765975952,
+            "max_abs_diff": 0.181640625
+          }
+        },
+        "branch": {
+          "mean_delta_weight_fro": 20.155592441558838,
+          "mean_local_weight_fro": 19.869278573989867,
+          "mean_branch_l2_ratio": 1.0093132920563221
+        },
+        "val_psnr": null
+      }
+    },
+    {
+      "step": 500,
+      "restormer_val_psnr": 21.74347586234059,
+      "lr_identity_init": {
+        "vs_restormer_same_step": {
+          "encoder_level2": {
+            "cos_sim": 0.6178674101829529,
+            "rel_l2_diff": 0.8520307540893555,
+            "max_abs_diff": 0.9873046875
+          },
+          "encoder_level3": {
+            "cos_sim": 0.23846137523651123,
+            "rel_l2_diff": 1.4062881469726562,
+            "max_abs_diff": 1.59375
+          },
+          "latent": {
+            "cos_sim": 0.088713139295578,
+            "rel_l2_diff": 1.6345324516296387,
+            "max_abs_diff": 2.13671875
+          },
+          "output": {
+            "cos_sim": 0.999335527420044,
+            "rel_l2_diff": 0.0469869039952755,
+            "max_abs_diff": 0.15771484375
+          }
+        },
+        "branch": {
+          "mean_delta_weight_fro": 3.8494470596313475,
+          "mean_local_weight_fro": 19.76893892288208,
+          "mean_branch_l2_ratio": 0.6702904533594847
+        },
+        "val_psnr": 22.312490355576536
+      },
+      "lr_default_init": {
+        "vs_restormer_same_step": {
+          "encoder_level2": {
+            "cos_sim": 0.3389536738395691,
+            "rel_l2_diff": 1.1319615840911865,
+            "max_abs_diff": 1.296875
+          },
+          "encoder_level3": {
+            "cos_sim": 0.04662162810564041,
+            "rel_l2_diff": 1.612921953201294,
+            "max_abs_diff": 1.93359375
+          },
+          "latent": {
+            "cos_sim": 0.048143479973077774,
+            "rel_l2_diff": 1.7000188827514648,
+            "max_abs_diff": 2.212890625
+          },
+          "output": {
+            "cos_sim": 0.9996131062507629,
+            "rel_l2_diff": 0.027857808396220207,
+            "max_abs_diff": 0.177734375
+          }
+        },
+        "branch": {
+          "mean_delta_weight_fro": 20.23257360458374,
+          "mean_local_weight_fro": 19.84981689453125,
+          "mean_branch_l2_ratio": 1.0609278820455075
+        },
+        "val_psnr": 21.72993500043122
+      }
+    },
+    {
+      "step": 750,
+      "restormer_val_psnr": null,
+      "lr_identity_init": {
+        "vs_restormer_same_step": {
+          "encoder_level2": {
+            "cos_sim": 0.6286922693252563,
+            "rel_l2_diff": 0.8402243852615356,
+            "max_abs_diff": 1.24609375
+          },
+          "encoder_level3": {
+            "cos_sim": 0.18717198073863983,
+            "rel_l2_diff": 1.387316107749939,
+            "max_abs_diff": 1.91162109375
+          },
+          "latent": {
+            "cos_sim": 0.08735110610723495,
+            "rel_l2_diff": 1.5541996955871582,
+            "max_abs_diff": 2.1640625
+          },
+          "output": {
+            "cos_sim": 0.9995876550674438,
+            "rel_l2_diff": 0.03454751521348953,
+            "max_abs_diff": 0.1923828125
+          }
+        },
+        "branch": {
+          "mean_delta_weight_fro": 4.496339130401611,
+          "mean_local_weight_fro": 19.72908673286438,
+          "mean_branch_l2_ratio": 0.6011249732226134
+        },
+        "val_psnr": null
+      },
+      "lr_default_init": {
+        "vs_restormer_same_step": {
+          "encoder_level2": {
+            "cos_sim": 0.32097360491752625,
+            "rel_l2_diff": 1.1879860162734985,
+            "max_abs_diff": 1.328125
+          },
+          "encoder_level3": {
+            "cos_sim": 0.11245159804821014,
+            "rel_l2_diff": 1.5456576347351074,
+            "max_abs_diff": 1.91796875
+          },
+          "latent": {
+            "cos_sim": 0.0862685963511467,
+            "rel_l2_diff": 1.6865357160568237,
+            "max_abs_diff": 2.01953125
+          },
+          "output": {
+            "cos_sim": 0.9997373819351196,
+            "rel_l2_diff": 0.025721069425344467,
+            "max_abs_diff": 0.25320160388946533
+          }
+        },
+        "branch": {
+          "mean_delta_weight_fro": 20.321231174468995,
+          "mean_local_weight_fro": 19.837269449234007,
+          "mean_branch_l2_ratio": 1.1370833225548267
+        },
+        "val_psnr": null
+      }
+    },
+    {
+      "step": 1000,
+      "restormer_val_psnr": 22.904772917175297,
+      "lr_identity_init": {
+        "vs_restormer_same_step": {
+          "encoder_level2": {
+            "cos_sim": 0.6020544767379761,
+            "rel_l2_diff": 0.8772503733634949,
+            "max_abs_diff": 1.484375
+          },
+          "encoder_level3": {
+            "cos_sim": 0.23766924440860748,
+            "rel_l2_diff": 1.3735408782958984,
+            "max_abs_diff": 2.0625
+          },
+          "latent": {
+            "cos_sim": 0.08462173491716385,
+            "rel_l2_diff": 1.5410407781600952,
+            "max_abs_diff": 2.62890625
+          },
+          "output": {
+            "cos_sim": 0.9993158578872681,
+            "rel_l2_diff": 0.06022227555513382,
+            "max_abs_diff": 0.3037109375
+          }
+        },
+        "branch": {
+          "mean_delta_weight_fro": 5.356674563884735,
+          "mean_local_weight_fro": 19.662282037734986,
+          "mean_branch_l2_ratio": 0.60759511962533
+        },
+        "val_psnr": 23.069179444997058
+      },
+      "lr_default_init": {
+        "vs_restormer_same_step": {
+          "encoder_level2": {
+            "cos_sim": 0.31774818897247314,
+            "rel_l2_diff": 1.213476538658142,
+            "max_abs_diff": 1.869140625
+          },
+          "encoder_level3": {
+            "cos_sim": 0.06707003712654114,
+            "rel_l2_diff": 1.763404369354248,
+            "max_abs_diff": 2.13671875
+          },
+          "latent": {
+            "cos_sim": 0.035050444304943085,
+            "rel_l2_diff": 2.785029411315918,
+            "max_abs_diff": 3.5390625
+          },
+          "output": {
+            "cos_sim": 0.9994763135910034,
+            "rel_l2_diff": 0.037261057645082474,
+            "max_abs_diff": 0.25
+          }
+        },
+        "branch": {
+          "mean_delta_weight_fro": 20.495244884490965,
+          "mean_local_weight_fro": 19.80904655456543,
+          "mean_branch_l2_ratio": 1.1481294453144073
+        },
+        "val_psnr": 22.784300204594317
+      }
+    }
+  ]
+}
