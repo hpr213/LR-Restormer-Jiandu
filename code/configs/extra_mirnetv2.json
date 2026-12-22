@@ -1,0 +1,24 @@
+{
+  "models": {
+    "mirnetv2": {
+      "architecture": {
+        "inp_channels": 1,
+        "out_channels": 1,
+        "n_feat": 80,
+        "chan_factor": 1.5,
+        "n_RRG": 4,
+        "n_MRB": 2,
+        "height": 3,
+        "width": 2,
+        "scale": 1
+      },
+      "optimizer": "Adam",
+      "lr": 0.0002,
+      "betas": [0.9, 0.999],
+      "weight_decay": 0.0,
+      "source": "https://github.com/swz30/MIRNetv2",
+      "commit": "9014049f051ad714eed8b816f23a571e986a46c7",
+      "configuration": "RealDenoising_MIRNet_v2.yml; single-channel adaptation; frozen shared-budget protocol"
+    }
+  }
+}

@@ -1,0 +1,73 @@
+{
+  "models": {
+    "local_k3_default_restormer": {
+      "architecture": {
+        "inp_channels": 1,
+        "out_channels": 1,
+        "dim": 48,
+        "num_blocks": [4, 6, 6, 8],
+        "num_refinement_blocks": 4,
+        "heads": [1, 2, 4, 8],
+        "ffn_expansion_factor": 2.66,
+        "bias": false,
+        "LayerNorm_type": "BiasFree",
+        "dual_pixel_task": false,
+        "target_stages": ["encoder_level2", "encoder_level3", "latent"],
+        "kernel_size": 3,
+        "projection_init": "default"
+      },
+      "optimizer": "AdamW",
+      "lr": 0.0003,
+      "betas": [0.9, 0.999],
+      "weight_decay": 0.0001,
+      "source": "Confirmatory K3 closure ablation: default 1x1 projection initialization; not for model selection",
+      "status": "frozen_closure_ablation"
+    },
+    "local_k3_enc2_restormer": {
+      "architecture": {
+        "inp_channels": 1,
+        "out_channels": 1,
+        "dim": 48,
+        "num_blocks": [4, 6, 6, 8],
+        "num_refinement_blocks": 4,
+        "heads": [1, 2, 4, 8],
+        "ffn_expansion_factor": 2.66,
+        "bias": false,
+        "LayerNorm_type": "BiasFree",
+        "dual_pixel_task": false,
+        "target_stages": ["encoder_level2"],
+        "kernel_size": 3,
+        "projection_init": "zero"
+      },
+      "optimizer": "AdamW",
+      "lr": 0.0003,
+      "betas": [0.9, 0.999],
+      "weight_decay": 0.0001,
+      "source": "Confirmatory K3 closure ablation: encoder_level2 only; not for model selection",
+      "status": "frozen_closure_ablation"
+    },
+    "local_k3_enc23_restormer": {
+      "architecture": {
+        "inp_channels": 1,
+        "out_channels": 1,
+        "dim": 48,
+        "num_blocks": [4, 6, 6, 8],
+        "num_refinement_blocks": 4,
+        "heads": [1, 2, 4, 8],
+        "ffn_expansion_factor": 2.66,
+        "bias": false,
+        "LayerNorm_type": "BiasFree",
+        "dual_pixel_task": false,
+        "target_stages": ["encoder_level2", "encoder_level3"],
+        "kernel_size": 3,
+        "projection_init": "zero"
+      },
+      "optimizer": "AdamW",
+      "lr": 0.0003,
+      "betas": [0.9, 0.999],
+      "weight_decay": 0.0001,
+      "source": "Confirmatory K3 closure ablation: encoder_level2 and encoder_level3; not for model selection",
+      "status": "frozen_closure_ablation"
+    }
+  }
+}

@@ -8,7 +8,7 @@ This repository provides the complete source-isolated dataset split manifests, a
 
 ## Raw Imagery Source (DeepJiandu Dataset)
 
-Raw Qin–Han bamboo-slip images and character annotations are **not** redistributed in this repository. They are publicly available from the open-access **DeepJiandu** dataset released under the **Creative Commons Attribution 4.0 International (CC BY 4.0)** license:
+Raw Qin–Han bamboo-slip images and character annotations are **not** redistributed in this repository (except two $128\times 128$ demonstration crops bundled inside `code/revision_experiments/supp_data.mat` strictly to reproduce Supplementary Fig. 2, attributed under CC BY 4.0 below). The full dataset is publicly available from the open-access **DeepJiandu** dataset released under the **Creative Commons Attribution 4.0 International (CC BY 4.0)** license:
 
 - **Dataset DOI (ScienceDB, CC BY 4.0):** https://doi.org/10.57760/sciencedb.08560 (Repository landing page: https://www.scidb.cn/en/detail?dataSetId=7f627b99d06e4430a5e5d21b20614b46)
 - **License text (CC BY 4.0):** https://creativecommons.org/licenses/by/4.0/
@@ -44,6 +44,7 @@ LR-Restormer-Jiandu/
     ├── losses.py               # L1, missing-skeleton, full-skeleton, and structure-aware composite losses
     ├── metrics.py              # Fracture-centric coverage C, masks, harmonic mean, and validation matching
     ├── archs/                  # LR-Restormer, Restormer, projection-only control, and baseline networks
+    ├── configs/                # Frozen model architecture & protocol JSON configs (required by factory.py)
     ├── basicsr/                # Minimal BasicSR utilities required by NAFNet baseline
     ├── official_configs/       # Reference official baseline configuration files
     ├── licenses/               # Third-party upstream baseline licenses (MIRNetv2, MambaIR, NAFNet, etc.)
@@ -61,7 +62,8 @@ LR-Restormer-Jiandu/
     │   ├── srv_exp_r1_6_features.py
     │   ├── srv_exp_r1_7_swin_downstream.py
     │   ├── srv_exp_r2_6_profile.py
-    │   └── redraw_all_matlab_figs.m
+    │   ├── redraw_all_matlab_figs.m  # Uses relative path to bundled supp_data.mat
+    │   └── supp_data.mat             # Aggregated plotting arrays (+ 2 DeepJiandu CC BY 4.0 crops for Supp. Fig. 2)
     ├── evaluate_*.py           # Restoration, threshold-sensitivity, and external-slip evaluation scripts
     ├── run_*.py                # Batch experiment runners (external baselines, K3 closure, NAFNet transfer)
     ├── measure_frozen_efficiency.py

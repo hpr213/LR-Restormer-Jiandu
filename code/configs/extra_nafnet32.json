@@ -1,0 +1,20 @@
+{
+  "models": {
+    "nafnet32": {
+      "architecture": {
+        "img_channel": 1,
+        "width": 32,
+        "middle_blk_num": 12,
+        "enc_blk_nums": [2, 2, 4, 8],
+        "dec_blk_nums": [2, 2, 2, 2]
+      },
+      "optimizer": "AdamW",
+      "lr": 0.001,
+      "betas": [0.9, 0.9],
+      "weight_decay": 0.0,
+      "source": "https://github.com/megvii-research/NAFNet",
+      "commit": "2b4af71ebe098a92a75910c233a3965a3e93ede4",
+      "configuration": "options/train/SIDD/NAFNet-width32.yml; single-channel adaptation; frozen shared-budget L1 protocol"
+    }
+  }
+}

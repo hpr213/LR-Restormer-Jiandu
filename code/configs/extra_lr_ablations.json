@@ -1,0 +1,74 @@
+{
+  "models": {
+    "local_k3_restormer": {
+      "architecture": {
+        "inp_channels": 1, "out_channels": 1, "dim": 48,
+        "num_blocks": [4, 6, 6, 8], "num_refinement_blocks": 4,
+        "heads": [1, 2, 4, 8], "ffn_expansion_factor": 2.66,
+        "bias": false, "LayerNorm_type": "BiasFree", "dual_pixel_task": false,
+        "target_stages": ["encoder_level2", "encoder_level3", "latent"],
+        "kernel_size": 3, "projection_init": "zero"
+      },
+      "optimizer": "AdamW", "lr": 0.0003, "betas": [0.9, 0.999],
+      "weight_decay": 0.0001,
+      "source": "LR-Restormer kernel-size ablation: 3x3 depthwise local residual",
+      "status": "validation-only ablation"
+    },
+    "local_k7_restormer": {
+      "architecture": {
+        "inp_channels": 1, "out_channels": 1, "dim": 48,
+        "num_blocks": [4, 6, 6, 8], "num_refinement_blocks": 4,
+        "heads": [1, 2, 4, 8], "ffn_expansion_factor": 2.66,
+        "bias": false, "LayerNorm_type": "BiasFree", "dual_pixel_task": false,
+        "target_stages": ["encoder_level2", "encoder_level3", "latent"],
+        "kernel_size": 7, "projection_init": "zero"
+      },
+      "optimizer": "AdamW", "lr": 0.0003, "betas": [0.9, 0.999],
+      "weight_decay": 0.0001,
+      "source": "LR-Restormer kernel-size ablation: 7x7 depthwise local residual",
+      "status": "validation-only ablation"
+    },
+    "local_default_restormer": {
+      "architecture": {
+        "inp_channels": 1, "out_channels": 1, "dim": 48,
+        "num_blocks": [4, 6, 6, 8], "num_refinement_blocks": 4,
+        "heads": [1, 2, 4, 8], "ffn_expansion_factor": 2.66,
+        "bias": false, "LayerNorm_type": "BiasFree", "dual_pixel_task": false,
+        "target_stages": ["encoder_level2", "encoder_level3", "latent"],
+        "kernel_size": 5, "projection_init": "default"
+      },
+      "optimizer": "AdamW", "lr": 0.0003, "betas": [0.9, 0.999],
+      "weight_decay": 0.0001,
+      "source": "LR-Restormer projection-initialization ablation: PyTorch default Conv2d initialization",
+      "status": "validation-only ablation"
+    },
+    "local_enc2_restormer": {
+      "architecture": {
+        "inp_channels": 1, "out_channels": 1, "dim": 48,
+        "num_blocks": [4, 6, 6, 8], "num_refinement_blocks": 4,
+        "heads": [1, 2, 4, 8], "ffn_expansion_factor": 2.66,
+        "bias": false, "LayerNorm_type": "BiasFree", "dual_pixel_task": false,
+        "target_stages": ["encoder_level2"],
+        "kernel_size": 5, "projection_init": "zero"
+      },
+      "optimizer": "AdamW", "lr": 0.0003, "betas": [0.9, 0.999],
+      "weight_decay": 0.0001,
+      "source": "LR-Restormer insertion-position ablation: encoder_level2 only",
+      "status": "validation-only ablation"
+    },
+    "local_enc23_restormer": {
+      "architecture": {
+        "inp_channels": 1, "out_channels": 1, "dim": 48,
+        "num_blocks": [4, 6, 6, 8], "num_refinement_blocks": 4,
+        "heads": [1, 2, 4, 8], "ffn_expansion_factor": 2.66,
+        "bias": false, "LayerNorm_type": "BiasFree", "dual_pixel_task": false,
+        "target_stages": ["encoder_level2", "encoder_level3"],
+        "kernel_size": 5, "projection_init": "zero"
+      },
+      "optimizer": "AdamW", "lr": 0.0003, "betas": [0.9, 0.999],
+      "weight_decay": 0.0001,
+      "source": "LR-Restormer insertion-position ablation: encoder_level2 and encoder_level3",
+      "status": "validation-only ablation"
+    }
+  }
+}

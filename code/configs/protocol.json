@@ -1,0 +1,72 @@
+{
+  "status": "candidate_before_server_smoke_checks",
+  "task": "paired single-channel 128x128 glyph restoration",
+  "data": {
+    "train_arrays": ["train_input_path.npz", "train_target_path.npz"],
+    "validation_arrays": ["val_input_path.npz", "val_target_path.npz"],
+    "train_count": 19768,
+    "validation_count": 2464,
+    "pixel_range": "[0,1]",
+    "independent_test_count": 2296,
+    "test_policy": "not used for training, configuration tuning, checkpoint selection or equal-error alignment",
+    "real_514_note": "real_input.npz and real_ref.npz are retrieval queries and non-pixel-aligned same-character references, not the independent paired test set",
+    "source_split": "frozen source-isolated revision3 split"
+  },
+  "common": {
+    "loss": "L1, float32 [0,1]",
+    "total_updates": 12000,
+    "effective_batch": 16,
+    "seeds": [20261022, 20261023, 20261024],
+    "validation_every_updates": 1000,
+    "selection": "highest arithmetic mean of per-image uint8 PSNR on the 2464 validation images",
+    "schedule": "cosine initial learning rate to 0.000001 over 12000 updates",
+    "amp": "bfloat16 autocast, float32 L1",
+    "gradient_clip": 1.0,
+    "augmentation": "none; preserve fixed paired images",
+    "inference": "bfloat16 autocast, float32 output, clamp to [0,1], round to uint8",
+    "initial_state": "random initialization; no generic restoration pretraining"
+  },
+  "models": {
+    "swinir": {
+      "architecture": {"img_size": 128, "in_chans": 1, "embed_dim": 180, "depths": [6, 6, 6, 6, 6, 6], "num_heads": [6, 6, 6, 6, 6, 6], "window_size": 8, "mlp_ratio": 2, "upscale": 1, "upsampler": "", "resi_connection": "1conv", "img_range": 1.0},
+      "optimizer": "Adam",
+      "lr": 0.0002,
+      "betas": [0.9, 0.999],
+      "weight_decay": 0.0,
+      "source": "SwinIR official network; KAIR official train_swinir_denoising_gray.json"
+    },
+    "restormer": {
+      "architecture": {"inp_channels": 1, "out_channels": 1, "dim": 48, "num_blocks": [4, 6, 6, 8], "num_refinement_blocks": 4, "heads": [1, 2, 4, 8], "ffn_expansion_factor": 2.66, "bias": false, "LayerNorm_type": "BiasFree", "dual_pixel_task": false},
+      "optimizer": "AdamW",
+      "lr": 0.0003,
+      "betas": [0.9, 0.999],
+      "weight_decay": 0.0001,
+      "source": "official GaussianGrayDenoising_Restormer.yml"
+    },
+    "uformer": {
+      "architecture": {"img_size": 128, "in_chans": 1, "dd_in": 1, "embed_dim": 32, "depths": [1, 2, 8, 8, 2, 8, 8, 2, 1], "num_heads": [1, 2, 4, 8, 16, 16, 8, 4, 2], "win_size": 8, "mlp_ratio": 4, "token_projection": "linear", "token_mlp": "leff", "shift_flag": true, "modulator": true, "cross_modulator": false, "use_checkpoint": false},
+      "optimizer": "AdamW",
+      "lr": 0.0002,
+      "betas": [0.9, 0.999],
+      "weight_decay": 0.02,
+      "source": "official get_arch Uformer_B and train_denoise.sh, not the Uformer class defaults",
+      "gray_behavior": "official forward returns y rather than x+y when dd_in != 3; do not silently add global residual",
+      "dependency_adaptation": "DepthwiseConv2d replaced by nn.Conv2d(groups=hidden_dim), same 3x3 stride-1 padding-1 operation"
+    },
+    "mambair": {
+      "architecture": {"img_size": 128, "in_chans": 1, "embed_dim": 180, "depths": [6, 6, 6, 6, 6, 6], "d_state": 16, "mlp_ratio": 1.2, "upscale": 1, "img_range": 1.0, "resi_connection": "1conv"},
+      "optimizer": "Adam",
+      "lr": 0.0002,
+      "betas": [0.9, 0.99],
+      "weight_decay": 0.0,
+      "source": "official ColorDN noise-15 scratch setting; single-channel adaptation pending dependency smoke check"
+    }
+  },
+  "scope_note": "12k is a controlled same-budget domain-adaptation benchmark, not a claim to reproduce each original dataset's full training schedule. L1 is used uniformly rather than mixing Charbonnier objectives. Per-model optimizers follow official recommendations. Mixed-precision and quantization rules are shared.",
+  "external_commits": {
+    "swinir": "6545850fbf8df298df73d81f3e8cba638787c8bd",
+    "restormer": "68dc6ac472db26f16361150cb7a96a1bc87da93f",
+    "uformer": "65fc970a8ffc09605faca74ed016ee93c9ad8a36",
+    "mambair": "33d7b3460c4665229334cc8de38c7f4c766ed3be"
+  }
+}

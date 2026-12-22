@@ -6,9 +6,11 @@
 
 clear; clc; close all;
 
-matPath = 'C:\Users\and\.gemini\antigravity\brain\15b9c369-5554-4647-827b-788a64cc8c2f\scratch\matlab_tc_plots\supp_data.mat';
-revDir  = 'C:\Users\and\.gemini\antigravity\scratch\lr-restormer-npj-revision1';
-indDir  = fullfile(revDir, 'individual_figures');
+scriptDir = fileparts(mfilename('fullpath'));
+matPath   = fullfile(scriptDir, 'supp_data.mat');
+revDir    = fullfile(scriptDir, 'matlab_exports');
+indDir    = fullfile(revDir, 'figures_individual');
+if ~exist(revDir, 'dir'), mkdir(revDir); end
 if ~exist(indDir, 'dir'), mkdir(indDir); end
 
 D = load(matPath);
